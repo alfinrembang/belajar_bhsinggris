@@ -7,6 +7,7 @@ export 'api/materi_service.dart';
 export 'api/listening_service.dart';
 export 'api/quiz_service.dart';
 export 'api/fishing_service.dart';
+export 'api/pronounce_service.dart';
 export 'api/siswa_service.dart';
 export 'session_service.dart';
 
@@ -16,6 +17,7 @@ import 'api/materi_service.dart';
 import 'api/listening_service.dart';
 import 'api/quiz_service.dart';
 import 'api/fishing_service.dart';
+import 'api/pronounce_service.dart';
 import 'api/siswa_service.dart';
 import 'session_service.dart';
 import '../models/siswa_model.dart';
@@ -271,4 +273,84 @@ class ApiService {
         limit: limit,
         type: type,
       );
+
+  // ----------------------------------------------------
+  // Modul Game Adu Lafal (Pronounce Hero) - Single & Mabar
+  // ----------------------------------------------------
+  static Future<Map<String, dynamic>> getPronounceWords({
+    String difficulty = 'all',
+    int? siswaId,
+  }) =>
+      PronounceService.getWords(difficulty: difficulty, siswaId: siswaId);
+
+  static Future<Map<String, dynamic>> submitPronounceSingle({
+    required int siswaId,
+    required int wordId,
+    required int accuracy,
+  }) =>
+      PronounceService.submitSingle(
+        siswaId: siswaId,
+        wordId: wordId,
+        accuracy: accuracy,
+      );
+
+  static Future<Map<String, dynamic>> createPronounceRoom({
+    required int hostId,
+    String? title,
+  }) =>
+      PronounceService.createRoom(hostId: hostId, title: title);
+
+  static Future<Map<String, dynamic>> joinPronounceRoom({
+    required String code,
+    required int siswaId,
+  }) =>
+      PronounceService.joinRoom(code: code, siswaId: siswaId);
+
+  static Future<Map<String, dynamic>> getPronounceRoom(String code) =>
+      PronounceService.getRoom(code);
+
+  static Future<Map<String, dynamic>> togglePronounceReady({
+    required String code,
+    required int siswaId,
+  }) =>
+      PronounceService.toggleReady(code: code, siswaId: siswaId);
+
+  static Future<Map<String, dynamic>> startPronounceGame({
+    required String code,
+    required int hostId,
+  }) =>
+      PronounceService.startGame(code: code, hostId: hostId);
+
+  static Future<Map<String, dynamic>> recordPronounceSubmission({
+    required String code,
+    required int siswaId,
+    required int round,
+    required int wordId,
+    int? aiAccuracy,
+    String? audioBase64,
+  }) =>
+      PronounceService.recordSubmission(
+        code: code,
+        siswaId: siswaId,
+        round: round,
+        wordId: wordId,
+        aiAccuracy: aiAccuracy,
+        audioBase64: audioBase64,
+      );
+
+  static Future<Map<String, dynamic>> submitPronounceVote({
+    required String code,
+    required int submissionId,
+    required int voterSiswaId,
+    required int score,
+  }) =>
+      PronounceService.submitVote(
+        code: code,
+        submissionId: submissionId,
+        voterSiswaId: voterSiswaId,
+        score: score,
+      );
+
+  static Future<Map<String, dynamic>> nextPronounceTurn(String code) =>
+      PronounceService.nextTurn(code);
 }

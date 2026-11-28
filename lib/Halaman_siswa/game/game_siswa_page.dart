@@ -13,6 +13,7 @@ import 'sections/game_header_section.dart';
 import 'sections/game_leaderboard_section.dart';
 import 'fishing/fishing_home_page.dart';
 import 'werewolf/werewolf_lobby_page.dart';
+import 'pronounce/pronounce_home_page.dart';
 
 /// Halaman Utama Game Edukasi Siswa.
 /// Disusun secara modular menggunakan sub-sections terpisah,
@@ -52,6 +53,16 @@ class _GameSiswaPageState extends State<GameSiswaPage> {
       badgeColor: Color(0xFF38BDF8),
       badgeText: '🐠 Edukasi',
       imageAsset: 'assets/images/ikan/Ikan Badut Kotak yang Menggemaskan.png',
+    ),
+    GameItemData(
+      id: 'pronounce_hero',
+      title: 'Adu Lafal (Pronounce)',
+      description: 'Latih pelafalan kata! Mode Solo dinilai AI & Mode Mabar 5 pemain.',
+      category: 'speaking',
+      themeColor: Color(0xFF0D9488), // Teal Emerald Elegan
+      badgeColor: Color(0xFF14B8A6),
+      badgeText: '🎙️ Speaking',
+      customIcon: Icons.record_voice_over_rounded,
     ),
   ];
 
@@ -190,6 +201,15 @@ class _GameSiswaPageState extends State<GameSiswaPage> {
                         context,
                         PageRouteBuilder(
                           pageBuilder: (c, a, s) => FishingHomePage(siswa: widget.siswa),
+                          transitionDuration: const Duration(milliseconds: 350),
+                          transitionsBuilder: (c, a, s, child) => FadeTransition(opacity: a, child: child),
+                        ),
+                      );
+                    } else if (game.id == 'pronounce_hero') {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder: (c, a, s) => PronounceHomePage(siswa: widget.siswa),
                           transitionDuration: const Duration(milliseconds: 350),
                           transitionsBuilder: (c, a, s, child) => FadeTransition(opacity: a, child: child),
                         ),
