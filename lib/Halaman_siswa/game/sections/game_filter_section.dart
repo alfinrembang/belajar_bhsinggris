@@ -14,9 +14,10 @@ class GameFilterSection extends StatelessWidget {
 
   static const List<String> categories = [
     'Semua',
+    'Grammar',
+    'Speaking',
     'Edukasi',
     'Tebak-Tebakan',
-    'Grammar',
     'Listening',
   ];
 

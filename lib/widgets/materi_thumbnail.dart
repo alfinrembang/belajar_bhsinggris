@@ -174,10 +174,12 @@ class MateriBadge extends StatelessWidget {
       ),
       child: Text(
         customText ?? category,
+        textAlign: TextAlign.center,
         style: GoogleFonts.poppins(
           fontSize: fontSize,
           fontWeight: FontWeight.w700,
           color: customTextColor ?? theme.badgeTextColor,
+          height: 1.15,
         ),
       ),
     );

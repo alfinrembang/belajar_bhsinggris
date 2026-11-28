@@ -8,6 +8,7 @@ export 'api/listening_service.dart';
 export 'api/quiz_service.dart';
 export 'api/fishing_service.dart';
 export 'api/pronounce_service.dart';
+export 'api/sentence_service.dart';
 export 'api/siswa_service.dart';
 export 'session_service.dart';
 
@@ -18,6 +19,7 @@ import 'api/listening_service.dart';
 import 'api/quiz_service.dart';
 import 'api/fishing_service.dart';
 import 'api/pronounce_service.dart';
+import 'api/sentence_service.dart';
 import 'api/siswa_service.dart';
 import 'session_service.dart';
 import '../models/siswa_model.dart';
@@ -353,4 +355,38 @@ class ApiService {
 
   static Future<Map<String, dynamic>> nextPronounceTurn(String code) =>
       PronounceService.nextTurn(code);
+
+  // ----------------------------------------------------
+  // Game Susun Kalimat (Sentence Builder)
+  // ----------------------------------------------------
+  static Future<Map<String, dynamic>> getSentenceSoals({
+    int? level,
+    String? difficulty,
+    int? siswaId,
+  }) =>
+      SentenceService.getSoals(
+        level: level,
+        difficulty: difficulty,
+        siswaId: siswaId,
+      );
+
+  static Future<Map<String, dynamic>> getSentenceProgres({
+    required int siswaId,
+  }) =>
+      SentenceService.getProgres(siswaId: siswaId);
+
+  static Future<Map<String, dynamic>> submitSentenceLevel({
+    required int siswaId,
+    required int level,
+    required int score,
+    required int stars,
+    String difficulty = 'mudah',
+  }) =>
+      SentenceService.submitLevel(
+        siswaId: siswaId,
+        level: level,
+        score: score,
+        stars: stars,
+        difficulty: difficulty,
+      );
 }

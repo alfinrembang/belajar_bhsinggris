@@ -14,6 +14,7 @@ class SiswaModel {
   final String? token;
   final String? foto;
   final String? fotoUrl;
+  final int? koin;
 
   SiswaModel({
     this.id,
@@ -31,6 +32,7 @@ class SiswaModel {
     this.token,
     this.foto,
     this.fotoUrl,
+    this.koin,
   });
 
   factory SiswaModel.fromJson(Map<String, dynamic> json, {String? token}) {
@@ -64,6 +66,7 @@ class SiswaModel {
       token: token ?? json['api_token']?.toString(),
       foto: json['foto']?.toString(),
       fotoUrl: json['foto_url']?.toString(),
+      koin: json['koin'] != null ? int.tryParse(json['koin'].toString()) : null,
     );
   }
 
@@ -84,6 +87,7 @@ class SiswaModel {
       'api_token': token,
       'foto': foto,
       'foto_url': fotoUrl,
+      'koin': koin,
     };
   }
 

@@ -14,6 +14,7 @@ import 'sections/game_leaderboard_section.dart';
 import 'fishing/fishing_home_page.dart';
 import 'werewolf/werewolf_lobby_page.dart';
 import 'pronounce/pronounce_home_page.dart';
+import 'sentence/sentence_home_page.dart';
 
 /// Halaman Utama Game Edukasi Siswa.
 /// Disusun secara modular menggunakan sub-sections terpisah,
@@ -41,7 +42,7 @@ class _GameSiswaPageState extends State<GameSiswaPage> {
       category: 'tebak-tebakan',
       themeColor: Color(0xFF6366F1), // Indigo Malam Misteri
       badgeColor: Color(0xFF818CF8),
-      badgeText: '🎯 Tebak-Tebakan',
+      badgeText: '🎯 Tebak-\nTebakan',
       customIcon: Icons.pets_rounded,
     ),
     GameItemData(
@@ -63,6 +64,16 @@ class _GameSiswaPageState extends State<GameSiswaPage> {
       badgeColor: Color(0xFF14B8A6),
       badgeText: '🎙️ Speaking',
       customIcon: Icons.record_voice_over_rounded,
+    ),
+    GameItemData(
+      id: 'sentence_builder',
+      title: 'Susun Kalimat',
+      description: 'Latih susun kata bahasa Inggris! Pilih kesulitan & selesaikan 5 soal.',
+      category: 'grammar',
+      themeColor: Color(0xFF7C3AED), // Violet Ungu Elegan
+      badgeColor: Color(0xFF8B5CF6),
+      badgeText: '🧩 Grammar',
+      customIcon: Icons.extension_rounded,
     ),
   ];
 
@@ -210,6 +221,15 @@ class _GameSiswaPageState extends State<GameSiswaPage> {
                         context,
                         PageRouteBuilder(
                           pageBuilder: (c, a, s) => PronounceHomePage(siswa: widget.siswa),
+                          transitionDuration: const Duration(milliseconds: 350),
+                          transitionsBuilder: (c, a, s, child) => FadeTransition(opacity: a, child: child),
+                        ),
+                      );
+                    } else if (game.id == 'sentence_builder') {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder: (c, a, s) => SentenceHomePage(siswa: widget.siswa),
                           transitionDuration: const Duration(milliseconds: 350),
                           transitionsBuilder: (c, a, s, child) => FadeTransition(opacity: a, child: child),
                         ),
